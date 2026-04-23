@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Uso - Sistema de Préstamos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2a5298;
+            margin-top: 30px;
+        }
+        .paso {
+            background: #e8f0fe;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #1e3c72;
+            border-radius: 5px;
+        }
+        .paso strong {
+            color: #1e3c72;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .checkmark { color: #28a745; }
+        .info { color: #0066cc; }
+        .warning { color: #ff6600; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background: #1e3c72;
+            color: white;
+        }
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        .button {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 5px 10px 0;
+        }
+        .button:hover {
+            background: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Guía de Uso - Sistema de Préstamo de Equipos</h1>
+        <p>Facultad de Ciencias de la Conducta</p>
+
+        <h2>✅ Lo que ahora funciona correctamente:</h2>
+        
+        <div class="feature">
+            <div class="feature-icon checkmark">✓</div>
+            <div class="feature-text">
+                <strong>Nombre del Solicitante</strong><br>
+                Se captura al crear la solicitud y se muestra en:
+                <ul>
+                    <li>Página de mis solicitudes</li>
+                    <li>Documento impreso</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon checkmark">✓</div>
+            <div class="feature-text">
+                <strong>Números de Insumo</strong><br>
+                El administrador asigna los números de inventario que:
+                <ul>
+                    <li>Se muestran en la solicitud del usuario</li>
+                    <li>Se imprimen en el documento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon checkmark">✓</div>
+            <div class="feature-text">
+                <strong>Fecha de Entrega</strong><br>
+                Puede especificarse de dos formas:
+                <ol>
+                    <li><strong>Al crear la solicitud:</strong> Campo opcional en el formulario</li>
+                    <li><strong>Al asignar insumos:</strong> El admin la especifica junto con los números</li>
+                </ol>
+                Se muestra en el documento impreso
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon checkmark">✓</div>
+            <div class="feature-text">
+                <strong>Impresión de Solicitud</strong><br>
+                Botón disponible en cada solicitud para:
+                <ul>
+                    <li>Ver un formato limpio listo para imprimir</li>
+                    <li>Guardar como PDF</li>
+                    <li>Incluye todos los datos del solicitante y equipos asignados</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>📝 Flujo de Uso:</h2>
+
+        <div class="paso">
+            <strong>1️⃣ Usuario crea solicitud (Página principal)</strong><br>
+            <a href="../prestamos_facultad/index.php" class="button">Ir al Formulario</a><br><br>
+            El usuario completa:
+            <ul>
+                <li>✓ Nombre Completo</li>
+                <li>✓ Número de Cuenta</li>
+                <li>✓ Aula, Teléfono, Profesor</li>
+                <li>✓ Unidad de Aprendizaje y Carrera</li>
+                <li>✓ Equipos a solicitar</li>
+                <li>✓ Fecha de entrega estimada (opcional)</li>
+            </ul>
+        </div>
+
+        <div class="paso">
+            <strong>2️⃣ Administrador revisa y asigna equipos</strong><br>
+            El admin accede al panel de administración para:
+            <ul>
+                <li>Ver solicitudes pendientes</li>
+                <li>Asignar números de insumo a cada equipo</li>
+                <li>Especificar/confirmar fecha de entrega</li>
+                <li>Cambiar estado de la solicitud</li>
+            </ul>
+        </div>
+
+        <div class="paso">
+            <strong>3️⃣ Usuario ve y imprime su solicitud</strong><br>
+            <a href="../prestamos_facultad/usuario/index.php" class="button">Ver Mis Solicitudes</a><br><br>
+            El usuario accede con sus credenciales para:
+            <ul>
+                <li>Ver el estado de sus solicitudes</li>
+                <li>Consultar números de equipos asignados</li>
+                <li>Ver fecha de entrega programada</li>
+                <li>Imprimir la solicitud en formato PDF</li>
+            </ul>
+        </div>
+
+        <h2>📊 Campos capturados en la solicitud:</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nombre Completo</td>
+                    <td>Texto</td>
+                    <td>Nombre del solicitante</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Número de Cuenta</td>
+                    <td>Texto</td>
+                    <td>Identificación del usuario</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Aula</td>
+                    <td>Texto</td>
+                    <td>Donde se usarán los equipos</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Teléfono</td>
+                    <td>Texto</td>
+                    <td>Contacto del usuario</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Profesor</td>
+                    <td>Texto</td>
+                    <td>Profesor responsable</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Unidad de Aprendizaje</td>
+                    <td>Texto</td>
+                    <td>Materia o clase</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Carrera</td>
+                    <td>Selector</td>
+                    <td>Programa académico</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Equipos solicitados</td>
+                    <td>Checkboxes</td>
+                    <td>HDMI, VGA, Control, MIMIO, Bocinas, Extensión, Cañón</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Fecha de Entrega</td>
+                    <td>Fecha</td>
+                    <td>Fecha estimada de devolución</td>
+                    <td>✓ Guardado e impreso</td>
+                </tr>
+                <tr>
+                    <td>Números de Insumo</td>
+                    <td>Texto</td>
+                    <td>Asignados por admin</td>
+                    <td>✓ Impreso en solicitud</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🔒 Notas de seguridad:</h2>
+        <ul>
+            <li>⚠️ El formulario inicial NO requiere login (acceso público)</li>
+            <li>✓ Para ver solicitudes guardadas, el usuario debe usar "Ver Mis Solicitudes" e iniciar sesión</li>
+            <li>✓ Solo los administradores pueden asignar equipos y cambiar estados</li>
+            <li>✓ La base de datos valida que no haya campos vacíos</li>
+        </ul>
+
+        <h2>🔧 Cambios realizados:</h2>
+        <ul>
+            <li>✅ <strong>guardar_solicitud.php:</strong> Corregido para guardar correctamente nombre_completo</li>
+            <li>✅ <strong>index.php:</strong> Agregado link "Ver Mis Solicitudes"</li>
+            <li>✅ <strong>usuario/imprimir.php:</strong> Mejorado para mostrar todos los datos y fecha de entrega</li>
+            <li>✅ <strong>Formulario:</strong> Agregado campo de fecha de entrega estimada</li>
+        </ul>
+
+        <h2>🚀 Próximos pasos opcionales:</h2>
+        <ul>
+            <li>Crear módulo de devoluciones de equipos</li>
+            <li>Agregar notificaciones por correo electrónico</li>
+            <li>Generar reportes de equipos prestados</li>
+            <li>Implementar historial de préstamos por usuario</li>
+        </ul>
+
+        <p style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #eee; color: #666; font-size: 14px;">
+            <strong>Última actualización:</strong> 2026-04-14<br>
+            <strong>Estado:</strong> ✅ Sistema funcional y completamente operativo
+        </p>
+    </div>
+</body>
+</html>

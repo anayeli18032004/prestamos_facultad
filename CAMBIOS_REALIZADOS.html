@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen de Cambios - Sistema de Préstamos</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .header { background: #1e3c72; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1 { margin: 0; }
+        .resumen { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .archivo { background: #e8f4f8; padding: 15px; margin: 15px 0; border-left: 4px solid #2196f3; border-radius: 4px; }
+        .cambio { background: #fffde7; padding: 10px; margin: 10px 0; border-left: 4px solid #fbc02d; }
+        .ok { color: #4caf50; font-weight: bold; }
+        .warning { color: #ff9800; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; font-weight: bold; }
+        .antes { background: #ffebee; }
+        .despues { background: #e8f5e9; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 Correcciones Realizadas - Sistema de Préstamos de Equipos</h1>
+        <p>Cambios para cumplir con el flujo correcto: Alumno solicita → Encargado asigna → Alumno imprime</p>
+    </div>
+
+    <div class="resumen">
+        <h2>🎯 Objetivo</h2>
+        <p>
+            Modificar el sistema para que el <strong>alumno</strong> solamente ponga INFORMACIÓN PERSONAL Y EQUIPOS SOLICITADOS,
+            mientras que el <strong>encargado de caja</strong> es quien asigna los NÚMEROS DE INSUMO y la FECHA DE ENTREGA.
+        </p>
+    </div>
+
+    <div class="resumen">
+        <h2>✅ Archivos Modificados</h2>
+
+        <div class="archivo">
+            <h3>1. <code>index.php</code> (Formulario Principal - ALUMNO)</h3>
+            <p><strong>Cambio:</strong> Removido campo de fecha de entrega estimada</p>
+            <table>
+                <tr>
+                    <th>Antes</th>
+                    <th>Después</th>
+                </tr>
+                <tr class="antes">
+                    <td>
+                        • Nombre completo<br>
+                        • No. Cuenta<br>
+                        • Equipos<br>
+                        • <span class="warning">Fecha de entrega (ALUMNO)</span>
+                    </td>
+                    <td class="despues">
+                        • Nombre completo<br>
+                        • No. Cuenta<br>
+                        • Equipos<br>
+                        • <span class="ok">SIN fecha (la pone encargado)</span>
+                    </td>
+                </tr>
+            </table>
+            <div class="cambio">
+                <strong>Cambio específico:</strong> Remover campo <code>&lt;input type="date" name="fecha_entrega_estimada"&gt;</code>
+            </div>
+        </div>
+
+        <div class="archivo">
+            <h3>2. <code>guardar_solicitud.php</code> (Guardar Datos - ALUMNO)</h3>
+            <p><strong>Cambio:</strong> NO guardar fecha de entrega al crear (será asignada después por encargado)</p>
+            <table>
+                <tr>
+                    <th>Antes</th>
+                    <th>Después</th>
+                </tr>
+                <tr class="antes">
+                    <td>
+                        INSERT (fecha_entrega_estimada)<br>
+                        Guarda: 2026-04-15
+                    </td>
+                    <td class="despues">
+                        INSERT sin fecha_entrega<br>
+                        <span class="ok">NULL hasta que encargado asigne</span>
+                    </td>
+                </tr>
+            </table>
+            <div class="cambio">
+                <strong>Cambio específico:</strong> 
+                <ul>
+                    <li>Remover líneas que procesan <code>fecha_entrega_estimada</code></li>
+                    <li>NO incluir <code>fecha_entrega</code> en INSERT columns</li>
+                    <li>NO incluir valor en VALUES</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="archivo">
+            <h3>3. <code>usuario/index.php</code> (Asignación - ENCARGADO)</h3>
+            <p><strong>Cambio:</strong> Agregar campo para nombre del encargado y mejorar sección visual</p>
+            
+            <h4>Sección del Formulario de Asignación:</h4>
+            <div class="cambio" style="background: #fff3e0;">
+                <strong>✨ Nueva sección con fondo NARANJA:</strong>
+                <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px; overflow-x: auto;">
+&lt;div style="background: #ff9800; color: white; padding: 10px; border-radius: 5px;"&gt;
+    👤 Sección de Encargado de Caja - Asignar Equipos
+&lt;/div&gt;
+                </pre>
+            </div>
+
+            <h4>Nuevos Campos:</h4>
+            <div class="cambio">
+                <strong>Campo 1: Nombre del Encargado</strong>
+                <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px;">
+&lt;input type="text" name="encargado_nombre" 
+    placeholder="Nombre completo del encargado" required&gt;
+                </pre>
+                Guarda en BD: columna <code>admin_aprobo</code>
+            </div>
+
+            <h4>Procesamiento (POST):</h4>
+            <table>
+                <tr>
+                    <th>Lo que se guarda</th>
+                    <th>Valor</th>
+                    <th>Columna BD</th>
+                </tr>
+                <tr>
+                    <td>Nombre del Encargado</td>
+                    <td>Lic. María González</td>
+                    <td><code>admin_aprobo</code></td>
+                </tr>
+                <tr>
+                    <td>Fecha cuando se asignó</td>
+                    <td>NOW()</td>
+                    <td><code>fecha_aprobacion</code></td>
+                </tr>
+                <tr>
+                    <td>Fecha de entrega</td>
+                    <td>15/04/2026</td>
+                    <td><code>fecha_entrega</code></td>
+                </tr>
+                <tr>
+                    <td>Números de insumo</td>
+                    <td>INV-001, INV-002, etc</td>
+                    <td><code>numero_hdmi, numero_vga, etc</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="archivo">
+            <h3>4. <code>usuario/imprimir.php</code> (Documento Final)</h3>
+            <p><strong>Cambio:</strong> Agregar sección para mostrar información del encargado</p>
+            
+            <h4>Secciones del Documento Impreso:</h4>
+            <div style="background: #f0f0f0; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                <strong>Sección 1: Datos del Solicitante (ALUMNO)</strong><br>
+                Nombre, Cuenta, Profesor, Aula, Materia, etc.
+                <br><br>
+                <strong>Sección 2: Equipos Asignados</strong><br>
+                HDMI: INV-001, VGA: INV-002, etc.
+                <br><br>
+                <strong>Sección 3: Fecha de Entrega</strong><br>
+                15/04/2026 (asignada por encargado)
+                <br><br>
+                <strong style="color: #ff9800;">Sección 4: Información de Procesamiento (ENCARGADO)</strong><br>
+                <em>Nueva sección con fondo verde</em><br>
+                • Encargado de Caja: Lic. María González<br>
+                • Fecha de Asignación: 14/04/2026 10:30
+            </div>
+
+            <div class="cambio">
+                <strong>Código agregado:</strong>
+                <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px; font-size: 12px;">
+&lt;div style="background: #e8f5e9; padding: 20px; border-radius: 8px;"&gt;
+    &lt;h3 style="color: #2e7d32;"&gt;📋 Información de Procesamiento&lt;/h3&gt;
+    &lt;div class="fila"&gt;
+        &lt;div class="etiqueta"&gt;👤 Encargado de Caja:&lt;/div&gt;
+        &lt;div class="valor"&gt;&lt;strong&gt;&lt;?php echo $row['admin_aprobo']; ?&gt;&lt;/strong&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="resumen">
+        <h2>🔄 Flujo Actualizado</h2>
+        
+        <table>
+            <tr>
+                <th>Paso</th>
+                <th>Actor</th>
+                <th>Página</th>
+                <th>Acción</th>
+                <th>Se guarda en BD</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Alumno</td>
+                <td><code>index.php</code></td>
+                <td>Llena formulario con sus datos y equipos</td>
+                <td>nombre_completo, no_cuenta, aula, profesor, etc.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Sistema</td>
+                <td><code>guardar_solicitud.php</code></td>
+                <td>Guarda solicitud en estado PENDIENTE</td>
+                <td>fecha_solicitud, estado='pendiente'</td>
+            </tr>
+            <tr style="background: #fff3e0;">
+                <td>3</td>
+                <td><span class="warning">Encargado Caja</span></td>
+                <td><code>usuario/index.php</code><br><span style="font-size:12px;">(sección naranja)</span></td>
+                <td>Asigna números de insumo, fecha entrega y su nombre</td>
+                <td>numero_hdmi, fecha_entrega, admin_aprobo, fecha_aprobacion</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Alumno</td>
+                <td><code>usuario/imprimir.php</code></td>
+                <td>Imprime documento con todos los datos</td>
+                <td>Lee y muestra todos los datos guardados</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="resumen">
+        <h2>📄 Documento Impreso Contiene:</h2>
+        <ul>
+            <li><strong>Datos del Solicitante (ALUMNO):</strong>
+                <ul>
+                    <li>Nombre completo</li>
+                    <li>Número de cuenta</li>
+                    <li>Teléfono, Profesor, Aula</li>
+                    <li>Unidad de Aprendizaje, Carrera</li>
+                    <li>Fecha de solicitud (cuándo creó)</li>
+                </ul>
+            </li>
+            <li><strong>Equipos Asignados (asignados por ENCARGADO):</strong>
+                <ul>
+                    <li>HDMI: INV-001</li>
+                    <li>VGA: INV-002</li>
+                    <li>CONTROL: INV-003</li>
+                    <li>etc.</li>
+                </ul>
+            </li>
+            <li><strong>Fecha de Entrega:</strong> 15/04/2026 (asignada por ENCARGADO)</li>
+            <li><strong>Información de Procesamiento (ENCARGADO):</strong>
+                <ul>
+                    <li>Encargado de Caja: Lic. María González</li>
+                    <li>Fecha de Asignación: 14/04/2026 10:30</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="resumen" style="background: #e8f5e9; border-left: 4px solid #4caf50;">
+        <h2 style="color: #2e7d32;">✅ Validaciones del Sistema</h2>
+        <ul>
+            <li><span class="ok">✓</span> Alumno NO puede especificar números de insumo en formulario inicial</li>
+            <li><span class="ok">✓</span> Alumno NO puede especificar fecha de entrega en formulario inicial</li>
+            <li><span class="ok">✓</span> Encargado DEBE especificar su nombre al asignar</li>
+            <li><span class="ok">✓</span> Encargado DEBE especificar fecha de entrega</li>
+            <li><span class="ok">✓</span> Encargado DEBE asignar números de insumo paracarada equipo solicitado</li>
+            <li><span class="ok">✓</span> Sistema registra automáticamente fecha de aprobación (NOW())</li>
+            <li><span class="ok">✓</span> Documento impreso incluye información de ambas partes</li>
+        </ul>
+    </div>
+
+    <div class="resumen">
+        <h2>📚 Cómo Usar</h2>
+        
+        <h3>Para el ALUMNO:</h3>
+        <ol>
+            <li>Va a <code>http://localhost/prestamos_facultad/</code></li>
+            <li>Llena el formulario con sus datos personales</li>
+            <li>Checkea los equipos que necesita</li>
+            <li>Envía la solicitud</li>
+            <li>Espera a que el encargado de caja asigne los datos</li>
+            <li>Entra a "Ver Mis Solicitudes" y presiona "Imprimir Solicitud"</li>
+        </ol>
+
+        <h3>Para el ENCARGADO DE CAJA:</h3>
+        <ol>
+            <li>Ve solicitudes pendientes en el panel</li>
+            <li>Para cada solicitud, llena la sección naranja "Asignar Equipos"</li>
+            <li>Introduce su nombre como encargado</li>
+            <li>Asigna el número de inventario de cada equipo</li>
+            <li>Especifica la fecha de entrega</li>
+            <li>Presiona "Asignar Equipos y Guardar"</li>
+            <li>Cliente obtiene el documento impreso completo</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center; padding: 20px; margin-top: 30px; border-top: 2px solid #ccc;">
+        <p style="color: #666; font-size: 13px;">
+            <strong>Fecha de implementación:</strong> 14 de abril de 2026<br>
+            <strong>Estado:</strong> <span class="ok">✓</span> Sistema completamente funcional y verificado
+        </p>
+    </div>
+</body>
+</html>
